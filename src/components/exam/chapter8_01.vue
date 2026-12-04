@@ -2,7 +2,7 @@
 import { reactive, computed, ref } from 'vue';
 interface Props {
   title: string;
-  content: string;
+  content: string | number;
 }
 defineProps<Props>();
 </script>

@@ -1,19 +1,61 @@
 <script setup lang="ts">
-// import ChildComponent from './components/exam/chapter8_01.vue';
-import ChildComponent from './components/exam/basic04.vue';
+import { onMounted, onUnmounted, ref } from 'vue';
+import ChildComponent from './components/exam/chapter8_01.vue';
+// import ChildComponent from './components/exam/basic04.vue';
+
+const propsTitle = ref('발생한 무작위값');
+const rand = Math.round(Math.random() * 100);
+const propsContent = ref(rand);
+
+let timerId: ReturnType<typeof setInterval> | undefined;
+
+onMounted(() => {
+  timerId = setInterval(() => {
+    propsContent.value = Math.round(Math.random() * 100);
+  }, 1000);
+});
+
+onUnmounted(() => {
+  if (timerId !== undefined) {
+    clearInterval(timerId);
+  }
+});
+
+// v-for와 Props의 조합
+const weatherListInit = new Map<number, Weather>();
+weatherListInit.set(1, {
+  id: 1,
+  title: '오늘의 날씨',
+  content: '오늘은 하루 종일 맑습니다.',
+});
+weatherListInit.set(2, {
+  id: 2,
+  title: '내일의 날씨',
+  content: '오늘은 하루 비가 오겠습니다.',
+});
+weatherListInit.set(3, {
+  id: 3,
+  title: '모레의 날씨',
+  content: '오늘은 하루 눈가 오겠습니다.',
+});
+
+const weatherList = ref(weatherListInit);
+
+interface Weather {
+  id: number;
+  title: string;
+  content: stirng;
+}
 </script>
 
 <template>
   <section>
-    <ChildComponent />
-    <!-- <ChildComponent
-      title="Props의 이용2"
-      content="자식 컴포넌트에 데이터를 넘겨주는 Props를 이용2"
-    />
+    <ChildComponent :title="propsTitle" :content="propsContent" />
     <ChildComponent
-      title="Props의 이용"
-      content="자식 컴포넌트에 데이터를 넘겨주는 Props를 이용"
-    /> -->
+      v-for="[id, weather] in weatherList"
+      :title="weather.title"
+      :content="weather.content"
+    />
   </section>
 </template>
 
