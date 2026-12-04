@@ -7,23 +7,17 @@ interface StyleFlags {
 }
 
 const msg = ref('Hello Vue 3');
-const isTextColorRed = ref(true);
-const isBgColorBlue = ref(false);
+const isTextColorRed = ref<boolean>(true);
+const isBgColorBlue = ref<boolean>(false);
 const styles = ref({
   textColorRed: false,
   bgColorBlue: true,
 });
 const computedStyles = computed((): StyleFlags => {
   const randText = Math.round(Math.random());
-  let textColorFlg = true;
-  if (randText === 0) {
-    textColorFlg = false;
-  }
+  const textColorFlg = randText !== 0;
   const randBg = Math.round(Math.random());
-  let bgColorFlg = true;
-  if (randBg === 0) {
-    bgColorFlg = false;
-  }
+  const bgColorFlg = randBg !== 0;
   return {
     textColorRed: textColorFlg,
     bgColorBlue: bgColorFlg,
