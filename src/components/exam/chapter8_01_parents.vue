@@ -42,7 +42,7 @@ const weatherList = ref(weatherListInit);
 interface Weather {
   id: number;
   title: string;
-  content: stirng;
+  content: string;
 }
 </script>
 

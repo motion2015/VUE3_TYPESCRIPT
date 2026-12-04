@@ -5,21 +5,29 @@ interface Props {
   name: string;
   email: string;
   points: number;
-  note?: stirng;
+  note?: string;
 }
-const props = defineProps<Props>();
 
-const localPoints = ref(props.points);
-const localeNote = computed((): string => {
-  let localeNote = props.note;
-  if (localeNote == undefined) {
-    localeNote = '--';
-  }
-  return localeNote;
-});
+const props = withDefaults(defineProps<Props>(), { note: '--' });
 
+interface Emits {
+  (event: 'incrementPoint', id: number): void;
+}
+// Emit 정의
+const emit = defineEmits<Emits>();
+
+//const localPoints = ref(props.points);
+// const localeNote = computed((): string => {
+//   let localeNote = props.note;
+//   if (localeNote == undefined) {
+//     localeNote = '--';
+//   }
+//   return localeNote;
+// });
+
+// [포인트  UP] 버튼을 클릭했을 때의 메서드
 const pointUp = (): void => {
-  localPoints.value++;
+  emit('incrementPoint', props.id);
 };
 </script>
 
@@ -34,9 +42,9 @@ const pointUp = (): void => {
         <dt>메일 주소</dt>
         <dd>{{ email }}</dd>
         <dt>보유포인트</dt>
-        <dd>{{ localPoints }}</dd>
+        <dd>{{ points }}</dd>
         <dt>비고</dt>
-        <dd>{{ localeNote }}</dd>
+        <dd>{{ note }}</dd>
       </dl>
       <button type="button" class="point-up-btn" @click="pointUp">
         포인트 UP

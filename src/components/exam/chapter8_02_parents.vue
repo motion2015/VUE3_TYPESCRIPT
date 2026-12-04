@@ -2,6 +2,15 @@
 import { reactive, computed, ref } from 'vue';
 import ChildComponent from './chapter8_02.vue';
 
+//회원 정보 인터페이스
+interface Member {
+  id: number;
+  name: string;
+  email: string;
+  points: number;
+  note?: string;
+}
+
 // 회원리스트
 const memberListInit = new Map<number, Member>();
 memberListInit.set(33456, {
@@ -29,17 +38,16 @@ const totalPoints = computed((): number => {
   return total;
 });
 
-//회원 정보 인터페이스
-interface Member {
-  id: number;
-  name: string;
-  email: string;
-  points: number;
-  note?: string;
-}
+const onIncrementPoint = (id: number): void => {
+  const member = memberList.value.get(id);
+  if (member != undefined) {
+    member.points++;
+  }
+};
 </script>
 
 <template>
+  <p>전체 포인트 합계: {{ totalPoints }}</p>
   <ChildComponent
     v-for="[id, member] in memberList"
     :key="id"
@@ -48,6 +56,7 @@ interface Member {
     :email="member.email"
     :points="member.points"
     :note="member.note"
+    @incrementPoint="onIncrementPoint"
   />
 </template>
 <style scoped></style>
