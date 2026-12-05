@@ -22,18 +22,20 @@ const isSendButtonDisabled = computed(() => {
       >
     </p>
     <button type="button" :disabled="isSendButtonDisabled">전송</button>
-    <P
-      ><img
+    <p>
+      <img
         :src="url + '/images/logo.png'"
         alt="Vue.js 로고"
         :[widthHeight]="widthHeightValue"
-    /></P>
-    <P
-      ><img
+      />
+    </p>
+    <p>
+      <img
         src="../../assets/logo.svg"
         alt="Vue.js 로고"
         :[widthHeight]="widthHeightValue"
-    /></P>
+      />
+    </p>
   </div>
 </template>
 

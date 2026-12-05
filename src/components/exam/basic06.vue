@@ -23,7 +23,7 @@ const onInutName = (event: Event): void => {
     <hr class="section-divider" />
     <section>
       <input type="text" :value="inputName2Way" @input="onInputName2Way" />
-      <P>{{ inputName2Way }}</P>
+      <p>{{ inputName2Way }}</p>
     </section>
     <hr class="section-divider" />
     <section>

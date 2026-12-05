@@ -35,9 +35,9 @@ const computedStyles = computed((): StyleFlags => {
     >
       {{ msg }}
     </p>
-    <P :class="{ textColorRed: isTextColorRed, bgColorBlue: isBgColorBlue }">
+    <p :class="{ textColorRed: isTextColorRed, bgColorBlue: isBgColorBlue }">
       {{ msg }}
-    </P>
+    </p>
     <p
       :class="{
         textColorPink: true,

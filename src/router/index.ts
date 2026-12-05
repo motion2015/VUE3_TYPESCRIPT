@@ -22,11 +22,11 @@ const routerSettings: RouterRecordRaw[] = [
       return { id: idNum };
     }, //
   },
-  // {
-  //   path: '/',
-  //   name: 'CurrentExam',
-  //   component: CurrentExam,
-  // },
+  {
+    path: '/allExam',
+    name: 'CurrentExam',
+    component: CurrentExam,
+  },
 ];
 
 const router = createRouter({
