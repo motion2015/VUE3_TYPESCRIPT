@@ -13,6 +13,15 @@ const routerSettings: RouterRecordRaw[] = [
     name: 'MemberList',
     component: () => import('../views/member/MemberList.vue'),
   },
+  {
+    path: '/member/detail/:id',
+    name: 'MemberDetail',
+    component: () => import('@/views/member/MemberDetailView.vue'),
+    props: (routes) => {
+      const idNum = Number(routes.params.id);
+      return { id: idNum };
+    }, //
+  },
   // {
   //   path: '/',
   //   name: 'CurrentExam',

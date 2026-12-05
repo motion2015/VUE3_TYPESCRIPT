@@ -34,7 +34,7 @@ main {
   padding: 8px;
 }
 #breadcrumb ul li {
-  display: flex;
+  display: inline;
   list-style-type: none;
 }
 #breadcrumb {

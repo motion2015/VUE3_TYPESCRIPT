@@ -1,9 +1,30 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { inject } from 'vue';
+import { RouterLink } from 'vue-router';
+import type { Member } from '@/interfaces';
+const memberList = inject<Map<number, Member>>('memberList');
+</script>
 
 <template>
   <h1>회원관리</h1>
+  <nav id="breadcrumb">
+    <ul>
+      <li><RouterLink :to="{ name: 'AppTop' }">TOP</RouterLink></li>
+      <li>회원리스트</li>
+    </ul>
+  </nav>
   <section>
     <h2>회원리스트</h2>
+    <p>회원 수 : {{ memberList?.size }}</p>
+    <ul>
+      <li v-for="[id, member] in memberList" :key="id">
+        <RouterLink :to="{ name: 'MemberDetail', params: { id: id } }">
+          ID가 {{ id }}인 {{ member.name }} 회원의 상세정보 보러가기
+        </RouterLink>
+      </li>
+    </ul>
+    <p v-if="!memberList || memberList.size === 0">회원이 없습니다.</p>
+    <p>신규등록은 여기를 클릭</p>
   </section>
 </template>
 
