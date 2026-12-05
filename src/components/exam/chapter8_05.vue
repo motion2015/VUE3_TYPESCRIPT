@@ -29,12 +29,12 @@ const localeNote = computed((): string => {
   <div class="time-container">
     <hr class="section-divider" />
     <section>
-      <h4>{{ member?.name }} 님의 정보</h4>
+      <h4>{{ member.name }} 님의 정보</h4>
       <dl class="info-list">
         <dt>ID</dt>
-        <dd>{{ member?.id }}</dd>
+        <dd>{{ member.id }}</dd>
         <dt>메일 주소</dt>
-        <dd>{{ member?.email }}</dd>
+        <dd>{{ member.email }}</dd>
         <dt>보유포인트</dt>
         <dd>
           <input type="number" v-model.number="member.points" />
