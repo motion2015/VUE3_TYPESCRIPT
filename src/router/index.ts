@@ -1,8 +1,12 @@
-import { createRouter, createWebHistory } from 'vue-router';
+import {
+  createRouter,
+  createWebHistory,
+  type RouteRecordRaw,
+} from 'vue-router';
 import CurrentExam from '../views/CurrentExam.vue';
 import AppTop from '../views/AppTop.vue';
 
-const routerSettings: RouterRecordRaw[] = [
+const routerSettings: RouteRecordRaw[] = [
   {
     path: '/',
     name: 'AppTop',
@@ -12,20 +16,46 @@ const routerSettings: RouterRecordRaw[] = [
     path: '/member/memberList',
     name: 'MemberList',
     component: () => import('../views/member/MemberList.vue'),
+    children: [
+      {
+        path: 'detail/:id',
+        name: 'MemberDetail',
+        component: () => import('@/views/member/MemberDetailView.vue'),
+        props: (route) => {
+          const idNum = Number(route.params.id);
+          return { id: idNum };
+        },
+      },
+      {
+        path: 'add',
+        name: 'MemberAdd',
+        component: () => import('../views/member/MemberAdd.vue'),
+      },
+    ],
   },
   {
     path: '/member/detail/:id',
-    name: 'MemberDetail',
+    name: 'MemberDetailStandalone',
     component: () => import('@/views/member/MemberDetailView.vue'),
-    props: (routes) => {
-      const idNum = Number(routes.params.id);
+    props: (route) => {
+      const idNum = Number(route.params.id);
       return { id: idNum };
-    }, //
+    },
+  },
+  {
+    path: '/member/add',
+    name: 'MemberAddStandalone',
+    component: () => import('../views/member/MemberAdd.vue'),
   },
   {
     path: '/allExam',
     name: 'CurrentExam',
     component: CurrentExam,
+  },
+  {
+    path: '/:pathMatch(.*)*',
+    name: 'NotFound',
+    component: () => import('../views/NotFound.vue'),
   },
 ];
 

@@ -24,8 +24,12 @@ const memberList = inject<Map<number, Member>>('memberList');
       </li>
     </ul>
     <p v-if="!memberList || memberList.size === 0">회원이 없습니다.</p>
-    <p>신규등록은 여기를 클릭</p>
+    <p>
+      신규등록은
+      <RouterLink :to="{ name: 'MemberAdd' }">여기를 </RouterLink>클릭
+    </p>
   </section>
+  <RouterView />
 </template>
 
 <style scoped></style>
