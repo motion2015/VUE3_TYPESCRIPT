@@ -2,9 +2,11 @@
 import { inject, reactive } from 'vue';
 import { RouterLink, useRouter } from 'vue-router';
 import type { Member } from '@/interfaces';
+import { useMemberStore } from '@/stores/members';
 
 const router = useRouter();
-const memberList = inject('memberList') as Map<number, Member>;
+//const memberList = inject('memberList') as Map<number, Member>;
+const memberStore = useMemberStore();
 const member = reactive<Member>({
   id: null,
   name: '',
@@ -12,20 +14,11 @@ const member = reactive<Member>({
   points: 0,
   note: '',
 });
+
 const onAdd = (): void => {
   console.log(member);
-  //   const newId = memberList.size + 1;
-  //   member.id = newId;
-  //   memberList.set(newId, { ...member });
-  //   member.id = 0;
-  //   member.name = '';
-  //   member.email = '';
-  //   member.points = 0;
-  //   member.note = '';
-  memberList.set(member.id, { ...member });
+  memberStore.addMember({ ...member });
   router.push({ name: 'MemberList' });
-
-  //   router.push({ name: 'MemberDetail', params: { id: member.id } });
 };
 </script>
 

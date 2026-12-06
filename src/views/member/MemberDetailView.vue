@@ -2,16 +2,16 @@
 import { inject, computed } from 'vue';
 import { RouterLink } from 'vue-router';
 import type { Member } from '@/interfaces';
+import { useMemberStore } from '@/stores/members';
 
 interface Props {
   id: number;
 }
 const props = defineProps<Props>();
 
-const memberList = inject<Map<number, Member>>('memberList');
-
+const memberStore = useMemberStore();
 const member = computed((): Member => {
-  return memberList.get(props.id) as Member;
+  return memberStore.getById(props.id) as Member;
 });
 
 const localeNote = computed((): string => {

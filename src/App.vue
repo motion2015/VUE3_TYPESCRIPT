@@ -1,25 +1,10 @@
 <script setup lang="ts">
-import { reactive, provide } from 'vue';
+import { provide } from 'vue';
 import { RouterView } from 'vue-router';
-import type { Member } from '@/interfaces';
+import { useMemberStore } from '@/stores/members';
 
-// 회원리스트
-const memberList = new Map<number, Member>();
-memberList.set(33456, {
-  id: 33456,
-  name: '영희',
-  email: 'bow@example.com',
-  points: 35,
-  note: '신규 가입 특전',
-});
-memberList.set(47783, {
-  id: 47783,
-  name: '철수',
-  email: 'mue@example.com',
-  points: 53,
-});
-
-provide('memberList', reactive(memberList));
+const memberStore = useMemberStore();
+memberStore.initList();
 </script>
 
 <template>

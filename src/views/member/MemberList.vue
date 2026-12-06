@@ -1,8 +1,12 @@
 <script setup lang="ts">
-import { inject } from 'vue';
+import { computed } from 'vue';
 import { RouterLink } from 'vue-router';
 import type { Member } from '@/interfaces';
-const memberList = inject<Map<number, Member>>('memberList');
+// const memberList = inject<Map<number, Member>>('memberList');
+import { useMemberStore } from '@/stores/members';
+const memberStore = useMemberStore();
+
+const memberList = computed((): Map<number, Member> => memberStore.memberList);
 </script>
 
 <template>

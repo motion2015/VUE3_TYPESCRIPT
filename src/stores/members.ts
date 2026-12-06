@@ -9,7 +9,13 @@ export const useMemberStore = defineStore('member', {
   state: (): State => ({
     memberList: new Map<number, Member>(),
   }),
-  getters: {},
+  getters: {
+    getById: (state) => {
+      return (id: number): Member | undefined => {
+        return state.memberList.get(id);
+      };
+    },
+  },
   actions: {
     initList(): void {
       this.memberList.set(34566, {
@@ -25,6 +31,13 @@ export const useMemberStore = defineStore('member', {
         email: 'mue@example.com',
         points: 53,
       });
+    },
+    addMember(member: Member): void {
+      if (member.id === null) {
+        const newId = this.memberList.size + 1;
+        member.id = newId;
+      }
+      this.memberList.set(member.id, { ...member });
     },
   },
 });
