@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { inject, reactive } from 'vue';
+import { inject, reactive, ref } from 'vue';
 import { RouterLink, useRouter } from 'vue-router';
 import type { Member } from '@/interfaces';
 import { useMemberStore } from '@/stores/members';
@@ -14,10 +14,17 @@ const member = reactive<Member>({
   points: 0,
   note: '',
 });
+const saveError = ref<string | null>(null);
 
-const onAdd = (): void => {
-  console.log(member);
-  memberStore.addMember({ ...member });
+const onAdd = async (): Promise<void> => {
+  saveError.value = null;
+  try {
+    await memberStore.addMember({ ...member });
+  } catch (error) {
+    saveError.value =
+      error instanceof Error ? error.message : '회원 정보를 저장하지 못했습니다.';
+    return;
+  }
   router.push({ name: 'MemberList' });
 };
 </script>
@@ -33,6 +40,7 @@ const onAdd = (): void => {
   </nav>
   <section>
     <h2>회원 정보 추가</h2>
+    <p v-if="saveError" role="alert">{{ saveError }}</p>
     <form @submit.prevent="onAdd">
       <label for="id">회원 ID</label>
       <input type="number" id="id" v-model.number="member.id" required />
