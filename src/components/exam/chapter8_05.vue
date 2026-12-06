@@ -28,7 +28,7 @@ const localeNote = computed((): string => {
 <template>
   <div class="time-container">
     <hr class="section-divider" />
-    <section>
+    <section v-if="member">
       <h4>{{ member.name }} 님의 정보</h4>
       <dl class="info-list">
         <dt>ID</dt>

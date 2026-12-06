@@ -154,7 +154,7 @@ const examList: ExamItem[] = [
 
 // 기본으로 보여줄 실습 선택
 const selectedId = shallowRef<string>('counter');
-const currentExam = shallowRef<ExamItem>(examList[0]);
+const currentExam = shallowRef<ExamItem | undefined>(examList[0]);
 
 const selectExam = (item: ExamItem): void => {
   selectedId.value = item.id;
@@ -178,7 +178,11 @@ const selectExam = (item: ExamItem): void => {
 
     <section class="stage">
       <!-- 선택된 컴포넌트에 필요한 props가 있으면 v-bind로 전달 -->
-      <component :is="currentExam.comp" v-bind="currentExam.props ?? {}" />
+      <component
+        v-if="currentExam"
+        :is="currentExam.comp"
+        v-bind="currentExam.props ?? {}"
+      />
     </section>
   </div>
 </template>

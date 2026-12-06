@@ -17,8 +17,8 @@ const switchComp = (): void => {
   if (currentCompIndex >= compList.length) {
     currentCompIndex = 0;
   }
-  currentComp.value = compList[currentCompIndex].comp;
-  currentCompName.value = compList[currentCompIndex].name;
+  currentComp.value = compList[currentCompIndex]?.comp ?? null;
+  currentCompName.value = compList[currentCompIndex]?.name ?? '';
 };
 </script>
 

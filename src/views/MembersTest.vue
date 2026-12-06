@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { RouterView } from 'vue-router';
-import { useMemberStore } from '@/stores/member';
+import { useMemberStore } from '@/stores/members';
 
 const memberStore = useMemberStore();
 memberStore.initList();

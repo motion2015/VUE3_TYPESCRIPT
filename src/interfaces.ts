@@ -1,5 +1,5 @@
 export interface Member {
-  id: number;
+  id: number | null;
   name: string;
   email: string;
   points: number;
