@@ -1,10 +1,9 @@
 <script setup lang="ts">
-import { provide } from 'vue';
 import { RouterView } from 'vue-router';
 import { useMemberStore } from '@/stores/members';
 
 const memberStore = useMemberStore();
-memberStore.initList();
+memberStore.prepareMemberList();
 </script>
 
 <template>
