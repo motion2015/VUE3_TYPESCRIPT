@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { shallowRef, type Component } from 'vue';
 
+import col04 from '../components/exam/sol_04.vue';
 import SlotBasic from '../components/exam/SlotBasicView.vue';
 import SlotScoped from '../components/exam/SlotScopedView.vue';
 import FormView from '../components/exam/FormView.vue';
@@ -33,6 +34,11 @@ interface ExamItem {
 }
 
 const examList: ExamItem[] = [
+  {
+    id: 'col04',
+    label: '객체스토어',
+    comp: col04,
+  },
   {
     id: 'counter',
     label: '카운터 실습',
@@ -153,7 +159,7 @@ const examList: ExamItem[] = [
 ];
 
 // 기본으로 보여줄 실습 선택
-const selectedId = shallowRef<string>('counter');
+const selectedId = shallowRef<string>('col04');
 const currentExam = shallowRef<ExamItem | undefined>(examList[0]);
 
 const selectExam = (item: ExamItem): void => {

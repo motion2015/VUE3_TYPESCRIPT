@@ -4,6 +4,7 @@ import {
   type RouteRecordRaw,
 } from 'vue-router';
 import CurrentExam from '../views/CurrentExam.vue';
+import DoitCurrentExam from '../views/DoitCurrentExam.vue';
 import AppTop from '../views/AppTop.vue';
 
 const routerSettings: RouteRecordRaw[] = [
@@ -51,6 +52,11 @@ const routerSettings: RouteRecordRaw[] = [
     path: '/allExam',
     name: 'CurrentExam',
     component: CurrentExam,
+  },
+  {
+    path: '/doit',
+    name: 'DoitCurrentExam',
+    component: DoitCurrentExam,
   },
   {
     path: '/:pathMatch(.*)*',
