@@ -52,6 +52,9 @@ export const useMemberStore = defineStore('member', {
         return state.memberList.get(id);
       };
     },
+    isMemberListEmpty: (state): boolean => {
+      return state.memberList.size === 0;
+    },
   },
   actions: {
     initList(): void {
@@ -81,7 +84,7 @@ export const useMemberStore = defineStore('member', {
     prepareMemberList(): void {
       const storedMemberList = sessionStorage.getItem('memberList');
       if (storedMemberList === null) {
-        this.initList();
+        //this.initList();
         return;
       }
 

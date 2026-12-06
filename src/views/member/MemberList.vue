@@ -4,9 +4,12 @@ import { RouterLink } from 'vue-router';
 import type { Member } from '@/interfaces';
 // const memberList = inject<Map<number, Member>>('memberList');
 import { useMemberStore } from '@/stores/members';
-const memberStore = useMemberStore();
+const membersStore = useMemberStore();
 
-const memberList = computed((): Map<number, Member> => memberStore.memberList);
+const memberList = computed((): Map<number, Member> => membersStore.memberList);
+const isEmptyList = computed((): boolean => {
+  return membersStore.isMemberListEmpty;
+});
 </script>
 
 <template>
@@ -21,13 +24,13 @@ const memberList = computed((): Map<number, Member> => memberStore.memberList);
     <h2>회원리스트</h2>
     <p>회원 수 : {{ memberList?.size }}</p>
     <ul>
+      <li v-if="isEmptyList">회원이 없습니다.</li>
       <li v-for="[id, member] in memberList" :key="id">
         <RouterLink :to="{ name: 'MemberDetail', params: { id: id } }">
           ID가 {{ id }}인 {{ member.name }} 회원의 상세정보 보러가기
         </RouterLink>
       </li>
     </ul>
-    <p v-if="!memberList || memberList.size === 0">회원이 없습니다.</p>
     <p>
       신규등록은
       <RouterLink :to="{ name: 'MemberAdd' }">여기를 </RouterLink>클릭
