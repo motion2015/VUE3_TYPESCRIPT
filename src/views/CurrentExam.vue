@@ -4,6 +4,7 @@ import { shallowRef, type Component } from 'vue';
 import SlotBasic from '../components/exam/SlotBasicView.vue';
 import SlotScoped from '../components/exam/SlotScopedView.vue';
 import FormView from '../components/exam/FormView.vue';
+import CounterTest from './CounterTest.vue';
 import Chapter805Box from '../components/exam/chapter8_05_box.vue';
 import Chapter804Parents from '../components/exam/chapter8_04_parents.vue';
 import Chapter803Parents from '../components/exam/chapter8_03_parents.vue';
@@ -32,6 +33,11 @@ interface ExamItem {
 }
 
 const examList: ExamItem[] = [
+  {
+    id: 'counter',
+    label: '카운터 실습',
+    comp: CounterTest,
+  },
   {
     id: 'form',
     label: '폼 컴포넌트 실습',
@@ -147,7 +153,7 @@ const examList: ExamItem[] = [
 ];
 
 // 기본으로 보여줄 실습 선택
-const selectedId = shallowRef<string>('form');
+const selectedId = shallowRef<string>('counter');
 const currentExam = shallowRef<ExamItem>(examList[0]);
 
 const selectExam = (item: ExamItem): void => {
