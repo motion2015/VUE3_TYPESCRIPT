@@ -1,5 +1,4 @@
-<script lang="ts">
-import { defineComponent } from 'vue';
+<script setup lang="ts">
 import {
   Pagination,
   PaginationContent,
@@ -11,63 +10,44 @@ import {
   PaginationPrevious,
 } from '@/components/ui/pagination';
 
-export default defineComponent({
+defineOptions({
   name: 'CommonPagination',
-  components: {
-    Pagination,
-    PaginationContent,
-    PaginationEllipsis,
-    PaginationFirst,
-    PaginationItem,
-    PaginationLast,
-    PaginationNext,
-    PaginationPrevious,
-  },
-  props: {
-    total: {
-      type: Number,
-      default: 100,
-    },
-    itemsPerPage: {
-      type: Number,
-      default: 10,
-    },
-    defaultPage: {
-      type: Number,
-      default: 1,
-    },
-    siblingCount: {
-      type: Number,
-      default: 1,
-    },
-    showEdges: {
-      type: Boolean,
-      default: true,
-    },
-  },
-  emits: {
-    'update:page': (page: number) => Number.isInteger(page) && page > 0,
-  },
-  setup(_props, { emit }) {
-    const handlePageUpdate = (page: number): void => {
-      emit('update:page', page);
-    };
-
-    return {
-      handlePageUpdate,
-    };
-  },
 });
+
+const props = withDefaults(
+  defineProps<{
+    total?: number;
+    itemsPerPage?: number;
+    defaultPage?: number;
+    siblingCount?: number;
+    showEdges?: boolean;
+  }>(),
+  {
+    total: 100,
+    itemsPerPage: 10,
+    defaultPage: 1,
+    siblingCount: 1,
+    showEdges: true,
+  },
+);
+
+const emit = defineEmits<{
+  'update:page': [page: number];
+}>();
+
+const handlePageUpdate = (page: number): void => {
+  emit('update:page', page);
+};
 </script>
 
 <template>
   <Pagination
     v-slot="{ page }"
-    :total="total"
-    :items-per-page="itemsPerPage"
-    :default-page="defaultPage"
-    :sibling-count="siblingCount"
-    :show-edges="showEdges"
+    :total="props.total"
+    :items-per-page="props.itemsPerPage"
+    :default-page="props.defaultPage"
+    :sibling-count="props.siblingCount"
+    :show-edges="props.showEdges"
     aria-label="페이지 탐색"
     @update:page="handlePageUpdate"
   >

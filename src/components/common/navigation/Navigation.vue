@@ -1,7 +1,10 @@
-<script lang="ts">
-import { computed, defineComponent } from 'vue';
-import { useRoute } from 'vue-router';
-import { RouterLink } from 'vue-router';
+<script setup lang="ts">
+import { computed } from 'vue';
+import { RouterLink, useRoute } from 'vue-router';
+
+defineOptions({
+  name: 'CommonNavigation',
+});
 
 interface NavMenu {
   id: number;
@@ -11,38 +14,26 @@ interface NavMenu {
   isActive: boolean;
 }
 
-export default defineComponent({
-  name: 'CommonNavigation',
-  components: {
-    RouterLink,
+const route = useRoute();
+const menuItemDefinitions: Omit<NavMenu, 'isActive'>[] = [
+  { id: 1, label: '홈', to: '/', searchValue: 'home' },
+  {
+    id: 2,
+    label: '회원 목록',
+    to: '/member/memberList',
+    searchValue: 'members',
   },
-  setup() {
-    const route = useRoute();
-    const menuItemDefinitions: Omit<NavMenu, 'isActive'>[] = [
-      { id: 1, label: '홈', to: '/', searchValue: 'home' },
-      {
-        id: 2,
-        label: '회원 목록',
-        to: '/member/memberList',
-        searchValue: 'members',
-      },
-      { id: 3, label: '전체 예제', to: '/allExam', searchValue: 'exams' },
-      { id: 4, label: 'Do it 예제', to: '/doit', searchValue: 'doit' },
-    ];
-    const menuItems = computed<NavMenu[]>(() =>
-      menuItemDefinitions.map((item) => ({
-        ...item,
-        isActive:
-          route.path === item.to ||
-          (item.to !== '/' && route.path.startsWith(`${item.to}/`)),
-      })),
-    );
-
-    return {
-      menuItems,
-    };
-  },
-});
+  { id: 3, label: '전체 예제', to: '/allExam', searchValue: 'exams' },
+  { id: 4, label: 'Do it 예제', to: '/doit', searchValue: 'doit' },
+];
+const menuItems = computed<NavMenu[]>(() =>
+  menuItemDefinitions.map((item) => ({
+    ...item,
+    isActive:
+      route.path === item.to ||
+      (item.to !== '/' && route.path.startsWith(`${item.to}/`)),
+  })),
+);
 </script>
 
 <template>
