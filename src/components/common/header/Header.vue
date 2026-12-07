@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { BookMarked } from '@lucide/vue';
 import logo from '@/assets/logo.svg';
+import CommonNavigation from '@/components/common/navigation/Navigation.vue';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
@@ -15,6 +16,8 @@ import { Separator } from '@/components/ui/separator';
       </Avatar>
       <h3 class="text-lg font-semibold">Do it</h3>
     </div>
+
+    <CommonNavigation />
 
     <div class="flex items-center gap-4">
       <Button type="button" variant="ghost" size="icon" aria-label="북마크">
