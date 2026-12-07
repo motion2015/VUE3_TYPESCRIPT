@@ -195,17 +195,12 @@ const selectExam = (item: ExamItem): void => {
 
 <style scoped>
 .playground {
-  position: fixed;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
   width: 960px; /* 고정할 화면 너비 (예: 800px, 960px, 1024px) */
   max-width: calc(100vw - 32px); /* 좁은 화면에서 좌우 여백 확보 */
+  margin: 0 auto;
   box-sizing: border-box;
-  z-index: 20;
 }
 .tab-bar {
-  z-index: 10;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;

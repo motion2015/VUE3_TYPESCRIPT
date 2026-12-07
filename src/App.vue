@@ -20,19 +20,36 @@ onMounted(async () => {
 </script>
 
 <template>
-  <header><h1>라우터 샘플</h1></header>
-  <main>
-    <p v-if="isLoading">회원 정보를 불러오는 중입니다.</p>
-    <p v-else-if="loadError" role="alert">
-      회원 정보를 불러오지 못했습니다: {{ loadError }}
-    </p>
-    <RouterView v-else />
-  </main>
-  <footer><p>Copyright 2024</p></footer>
+  <div class="app-shell">
+    <header><h1>라우터 샘플</h1></header>
+    <main>
+      <p v-if="isLoading">회원 정보를 불러오는 중입니다.</p>
+      <p v-else-if="loadError" role="alert">
+        회원 정보를 불러오지 못했습니다: {{ loadError }}
+      </p>
+      <RouterView v-else />
+    </main>
+    <footer><p>Copyright 2024</p></footer>
+  </div>
 </template>
 
 <style>
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+header,
+footer {
+  flex: 0 0 auto;
+}
+
 main {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
   border: 1px solid #d1d5db;
   padding: 8px;
 }
