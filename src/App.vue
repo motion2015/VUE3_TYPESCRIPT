@@ -2,6 +2,7 @@
 import { onMounted, ref } from 'vue';
 import { RouterView } from 'vue-router';
 import AppHeader from '@/components/common/header/Header.vue';
+import ImageCard from '@/components/common/image-card/ImageCard.vue';
 import CommonPagination from '@/components/common/pagination/Pagination.vue';
 import { useMemberStore } from '@/stores/members';
 
@@ -25,7 +26,7 @@ onMounted(async () => {
   <div class="app-shell">
     <AppHeader />
     <main>
-      <p v-if="isLoading">회원 정보를 불러오는 중입니다.</p>
+      <ImageCard v-if="isLoading" />
       <p v-else-if="loadError" role="alert">
         회원 정보를 불러오지 못했습니다: {{ loadError }}
       </p>
