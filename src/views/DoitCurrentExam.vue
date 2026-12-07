@@ -4,7 +4,7 @@ import Ch0501 from '../components/doit/ch0501.vue';
 interface DoitItem {
   id: string;
   label: string;
-  comp: Compontent;
+  comp: Component;
   props?: Record<string, unknown>;
 }
 const doitList: DoitItem[] = [
@@ -15,7 +15,7 @@ const doitList: DoitItem[] = [
   },
 ];
 const selectedId = shallowRef<string>('ch0501');
-const currentExam = shallowRef<ExamItem | undefined>(doitList[0]);
+const currentExam = shallowRef<DoitItem | undefined>(doitList[0]);
 
 const selectExam = (item: DoitItem): void => {
   selectedId.value = item.id;

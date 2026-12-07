@@ -37,6 +37,16 @@ The alias is configured in both places needed by the development workflow:
 - `vite.config.ts` maps `@` to the absolute path of `src` for Vite resolution.
 - `tsconfig.json` references `tsconfig.app.json`; app-specific compiler options are defined in the latter.
 
+## shadcn-vue
+
+The project is initialized for shadcn-vue with Tailwind CSS v4. The CLI configuration is in `components.json`, shared class utilities are in `src/lib/utils.ts`, and generated UI components go under `src/components/ui`.
+
+Add a component with:
+
+```sh
+npx shadcn-vue add button
+```
+
 ## Project Setup
 
 ```sh
