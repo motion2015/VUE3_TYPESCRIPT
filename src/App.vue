@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
 import { RouterView } from 'vue-router';
+import AppHeader from '@/components/common/header/Header.vue';
 import { useMemberStore } from '@/stores/members';
 
 const memberStore = useMemberStore();
@@ -21,7 +22,7 @@ onMounted(async () => {
 
 <template>
   <div class="app-shell">
-    <header><h1>라우터 샘플</h1></header>
+    <AppHeader />
     <main>
       <p v-if="isLoading">회원 정보를 불러오는 중입니다.</p>
       <p v-else-if="loadError" role="alert">
