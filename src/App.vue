@@ -2,6 +2,7 @@
 import { onMounted, ref } from 'vue';
 import { RouterView } from 'vue-router';
 import AppHeader from '@/components/common/header/Header.vue';
+import CommonPagination from '@/components/common/pagination/Pagination.vue';
 import { useMemberStore } from '@/stores/members';
 
 const memberStore = useMemberStore();
@@ -30,7 +31,10 @@ onMounted(async () => {
       </p>
       <RouterView v-else />
     </main>
-    <footer><p>Copyright 2024</p></footer>
+    <footer class="flex items-center justify-between border-t px-6 py-3">
+      <p>Copyright 2024</p>
+      <CommonPagination />
+    </footer>
   </div>
 </template>
 
