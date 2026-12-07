@@ -23,6 +23,20 @@ TypeScript cannot handle type information for `.vue` imports by default, so we r
 
 See [Vite Configuration Reference](https://vite.dev/config/).
 
+## Import Path Alias
+
+The project uses `@/` as an alias for the `src/` directory. For example:
+
+```ts
+import { useMemberStore } from '@/stores/members';
+```
+
+The alias is configured in both places needed by the development workflow:
+
+- `tsconfig.app.json` maps `@/*` to `./src/*` for TypeScript and editor support.
+- `vite.config.ts` maps `@` to the absolute path of `src` for Vite resolution.
+- `tsconfig.json` references `tsconfig.app.json`; app-specific compiler options are defined in the latter.
+
 ## Project Setup
 
 ```sh
