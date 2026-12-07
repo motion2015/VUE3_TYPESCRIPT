@@ -25,6 +25,7 @@ const menuItemDefinitions: Omit<NavMenu, 'isActive'>[] = [
   },
   { id: 3, label: '전체 예제', to: '/allExam', searchValue: 'exams' },
   { id: 4, label: 'Do it 예제', to: '/doit', searchValue: 'doit' },
+  { id: 5, label: '홈뷰', to: '/home', searchValue: 'homeview' },
 ];
 const menuItems = computed<NavMenu[]>(() =>
   menuItemDefinitions.map((item) => ({

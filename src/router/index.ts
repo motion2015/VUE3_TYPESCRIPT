@@ -6,12 +6,18 @@ import {
 import CurrentExam from '../views/CurrentExam.vue';
 import DoitCurrentExam from '../views/DoitCurrentExam.vue';
 import AppTop from '../views/AppTop.vue';
-
+/** 페이지 컴포넌트 import */
+import HomeView from '../views/Home.vue';
 const routerSettings: RouteRecordRaw[] = [
   {
     path: '/',
     name: 'AppTop',
     component: AppTop,
+  },
+  {
+    path: '/home',
+    name: 'HomeView',
+    component: HomeView,
   },
   {
     path: '/member/memberList',
